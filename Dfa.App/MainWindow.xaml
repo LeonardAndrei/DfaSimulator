@@ -1,0 +1,80 @@
+﻿<Window x:Class="Dfa.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Simulator AFD" Height="700" Width="950">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="260" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="190" />
+            </Grid.RowDefinitions>
+
+            <Canvas x:Name="PanzaDesen" Grid.Row="0" Background="#f7f7f5" MouseLeftButtonDown="PanzaDesen_MouseLeftButtonDown"/>
+
+            <Grid Grid.Row="1" Background="#eeeeee">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <DockPanel Grid.Column="0" Margin="5">
+                    <TextBlock Text="Tabel Tranzitii" FontWeight="Bold" DockPanel.Dock="Top" Margin="0,0,0,3"/>
+                    <DataGrid x:Name="TabelTranzitii" AutoGenerateColumns="True" IsReadOnly="True" CanUserSortColumns="False"/>
+                </DockPanel>
+
+                <DockPanel Grid.Column="1" Margin="5">
+                    <TextBlock Text="Tabel Executie" FontWeight="Bold" DockPanel.Dock="Top" Margin="0,0,0,3"/>
+                    <DataGrid x:Name="TabelExecutie" AutoGenerateColumns="True" IsReadOnly="True" CanUserSortColumns="False"/>
+                </DockPanel>
+            </Grid>
+        </Grid>
+
+        <StackPanel Grid.Column="1" Background="White" Margin="15">
+            <TextBlock Text="Mod de lucru" FontWeight="Bold" Margin="0,0,0,5"/>
+            <RadioButton x:Name="RadioAdaugaStare" Content="Adauga Stare" IsChecked="True" Margin="0,3"/>
+
+            <RadioButton x:Name="RadioAdaugaTranzitie" Content="Adauga Tranzitie" Margin="0,3"/>
+            <StackPanel Orientation="Horizontal" Margin="20,0,0,5">
+                <TextBlock Text="Simbol pe sageata:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="InputSimbol" Text="a" Width="30" TextAlignment="Center"/>
+            </StackPanel>
+
+            <RadioButton x:Name="RadioStareStart" Content="Marcheaza Start (doar una)" Margin="0,3"/>
+            <RadioButton x:Name="RadioStareFinala" Content="Marcheaza Final (cerc dublu)" Margin="0,3"/>
+
+            <Separator Margin="0,10"/>
+            <TextBlock Text="Fisiere si Actiuni" FontWeight="Bold" Margin="0,0,0,5"/>
+            <StackPanel Orientation="Horizontal" Margin="0,3">
+                <Button Content="Salveaza JSON" Width="110" Height="28" Margin="0,0,10,0" Click="ButonSalveaza_Click"/>
+                <Button Content="Incarca JSON" Width="110" Height="28" Click="ButonIncarca_Click"/>
+            </StackPanel>
+            <Button Content="Exemplu: Nr par de 'a'" Height="28" Margin="0,3" Click="ButonExemplu_Click"/>
+            <Button Content="Sterge Tot" Height="28" Margin="0,3" Click="ButonStergeTot_Click"/>
+            <Button Content="App: Validator Auto" Height="28" Margin="0,3" Background="#1f7a4c" Foreground="White" Click="ButonValidatorAuto_Click"/>
+
+            <Separator Margin="0,10"/>
+            <TextBlock Text="Simulator" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBox x:Name="InputCuvant" Text="Introdu un cuvant..." Foreground="Gray" Margin="0,5" GotFocus="InputCuvant_GotFocus" LostFocus="InputCuvant_LostFocus"/>
+
+            <Button Content="Incepe Simulare" Height="30" Margin="0,5" Background="#2f5bd3" Foreground="White" Click="ButonIncepe_Click"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,3">
+                <Button Content="Inapoi" Width="65" Margin="3,0" Click="ButonInapoi_Click"/>
+                <Button Content="Inainte" Width="65" Margin="3,0" Click="ButonInainte_Click"/>
+                <Button Content="Reset" Width="65" Margin="3,0" Click="ButonReset_Click"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5">
+                <Button x:Name="ButonPlay" Content="Play" Width="100" Height="26" Margin="3,0" Click="ButonPlay_Click"/>
+                <Button Content="Pana la final" Width="100" Height="26" Margin="3,0" Click="ButonFinal_Click"/>
+            </StackPanel>
+
+            <TextBlock x:Name="TextVerdict" Text="" FontWeight="Bold" Margin="0,10" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>
